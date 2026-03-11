@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import BoardCard from '../components/BoardCard.astro';
+import CTASection from '../components/CTASection.astro';
+import { getCollection } from 'astro:content';
+
+const allBoard = await getCollection('board');
+const sorted = allBoard.sort((a, b) => a.data.order - b.data.order);
+
+const officers = sorted.filter((m) =>
+  ['President', 'Vice President', 'Secretary', 'Treasurer'].includes(m.data.role)
+);
+const members = sorted.filter(
+  (m) => !['President', 'Vice President', 'Secretary', 'Treasurer'].includes(m.data.role)
+);
+---
+
+<BaseLayout title="Leadership">
+  <Hero
+    title="Meet Our Board"
+    subtitle="TAEE is governed by a dedicated board of environmental education professionals from across Texas."
+  />
+
+  {officers.length > 0 && (
+    <section class="py-16">
+      <div class="max-w-6xl mx-auto px-4">
+        <h2 class="font-heading text-2xl font-bold text-navy mb-8 text-center">Officers</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {officers.map(async (member) => {
+            const { Content } = await member.render();
+            return (
+              <BoardCard
+                name={member.data.name}
+                role={member.data.role}
+                organization={member.data.organization}
+                photo={member.data.photo}
+                bio={member.body}
+              />
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {members.length > 0 && (
+    <section class="py-8 pb-16">
+      <div class="max-w-6xl mx-auto px-4">
+        <h2 class="font-heading text-2xl font-bold text-navy mb-8 text-center">Board Members</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {members.map(async (member) => {
+            const { Content } = await member.render();
+            return (
+              <BoardCard
+                name={member.data.name}
+                role={member.data.role}
+                organization={member.data.organization}
+                photo={member.data.photo}
+                bio={member.body}
+              />
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <CTASection
+    heading="Interested in Serving?"
+    body="TAEE's board is always looking for passionate environmental educators to help guide the organization."
+    buttonText="Apply to Join the Board"
+    buttonHref="#"
+  />
+</BaseLayout>

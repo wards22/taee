@@ -1,0 +1,18 @@
+---
+interface Props {
+  stats: Array<{ value: string; label: string }>;
+}
+
+const { stats } = Astro.props;
+---
+
+<section class="bg-green-brand text-white py-10">
+  <div class="max-w-5xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
+    {stats.map((stat) => (
+      <div>
+        <div class="font-heading text-4xl font-bold">{stat.value}</div>
+        <div class="text-sm uppercase tracking-wider mt-1 text-white/90">{stat.label}</div>
+      </div>
+    ))}
+  </div>
+</section>

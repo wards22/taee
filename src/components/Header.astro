@@ -1,0 +1,61 @@
+---
+const navLinks = [
+  { label: 'Home', href: `${import.meta.env.BASE_URL}/` },
+  { label: 'Leadership', href: `${import.meta.env.BASE_URL}/leadership/` },
+  { label: 'Programs', href: '#' },
+  { label: 'Conference', href: '#' },
+  { label: 'Membership', href: '#' },
+  { label: 'Donations', href: '#' },
+];
+---
+
+<header class="bg-navy text-white sticky top-0 z-50">
+  <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+    <a href={`${import.meta.env.BASE_URL}/`} class="font-heading text-2xl font-bold tracking-tight">
+      <span class="text-green-brand">TAEE</span>
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="hidden md:flex gap-6">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="font-nav uppercase text-sm tracking-wider hover:text-green-brand transition-colors"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Mobile hamburger -->
+    <button
+      id="mobile-menu-btn"
+      class="md:hidden text-white focus:outline-none"
+      aria-label="Toggle menu"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile nav -->
+  <nav id="mobile-menu" class="hidden md:hidden bg-navy border-t border-white/10 px-4 pb-4">
+    {navLinks.map((link) => (
+      <a
+        href={link.href}
+        class="block py-2 font-nav uppercase text-sm tracking-wider hover:text-green-brand transition-colors"
+      >
+        {link.label}
+      </a>
+    ))}
+  </nav>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  btn?.addEventListener('click', () => {
+    menu?.classList.toggle('hidden');
+  });
+</script>

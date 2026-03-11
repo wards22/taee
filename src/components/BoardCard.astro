@@ -1,0 +1,40 @@
+---
+interface Props {
+  name: string;
+  role: string;
+  organization?: string;
+  photo?: string;
+  bio?: string;
+}
+
+const { name, role, organization, photo, bio } = Astro.props;
+
+const initials = name
+  .split(' ')
+  .map((n) => n[0])
+  .join('')
+  .toUpperCase();
+---
+
+<div class="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow p-6 text-center">
+  {photo ? (
+    <img
+      src={photo}
+      alt={name}
+      class="w-28 h-28 rounded-full mx-auto mb-4 object-cover"
+    />
+  ) : (
+    <div class="w-28 h-28 rounded-full mx-auto mb-4 bg-navy text-white flex items-center justify-center text-2xl font-heading font-bold">
+      {initials}
+    </div>
+  )}
+
+  <h3 class="font-heading text-lg font-semibold text-navy">{name}</h3>
+  <p class="text-green-brand font-semibold text-sm mt-1">{role}</p>
+  {organization && (
+    <p class="text-gray-500 text-sm mt-1">{organization}</p>
+  )}
+  {bio && (
+    <p class="text-gray-600 text-sm mt-3 leading-relaxed">{bio}</p>
+  )}
+</div>
